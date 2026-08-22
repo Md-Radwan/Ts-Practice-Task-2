@@ -99,3 +99,36 @@ console.log(formatUserProfile({
     age: 22,
     city: "Dhaka"
 }));
+
+
+/* Problem 4 statement: 
+Scenario:
+An online shopping website stores each item in a customer's cart as an object containing its name and price. The store needs a function that calculates the total price of all products currently in the cart.
+
+Create a function named calculateCartTotal. The function should receive an array of products and return the total price. */
+
+interface Product{
+    name: string
+    price: number
+}
+
+function calculateCartTotal(products: Product[]): number{
+    const total:number = products.reduce((sum:number, item:Product)=> sum + item.price,0)
+
+    return total
+}
+
+const products = [
+    { name: "Keyboard", price: 1500 },
+    { name: "Mouse", price: 800 },
+    { name: "USB Cable", price: 300 }
+];
+const products2 = [
+    { name: "Book", price: 500 },
+    { name: "Pen", price: 50 },
+    { name: "Bag", price: 1200 }
+];
+
+
+console.log(calculateCartTotal(products))
+console.log(calculateCartTotal(products2))
