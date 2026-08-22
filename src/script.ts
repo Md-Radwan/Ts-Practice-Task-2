@@ -176,3 +176,4 @@ console.log(getStudentResult({
     name: "Nabil",
     marks: [30, 35, 40, 25]
 }))
+

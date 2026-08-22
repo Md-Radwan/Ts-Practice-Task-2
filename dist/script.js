@@ -93,4 +93,24 @@ const products2 = [
 ];
 console.log(calculateCartTotal(products));
 console.log(calculateCartTotal(products2));
+console.log("--------------------");
+function getStudentResult(student) {
+    const marks = student.marks;
+    const totalMarks = marks.reduce((sum, mark) => sum + mark, 0);
+    const averageMark = totalMarks / marks.length;
+    const result = averageMark >= 40 ? "Passed" : "Failed";
+    return {
+        name: student.name,
+        average: averageMark,
+        result: result
+    };
+}
+console.log(getStudentResult({
+    name: "Rafi",
+    marks: [80, 75, 90, 85]
+}));
+console.log(getStudentResult({
+    name: "Nabil",
+    marks: [30, 35, 40, 25]
+}));
 //# sourceMappingURL=script.js.map
