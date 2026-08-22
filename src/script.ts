@@ -132,3 +132,47 @@ const products2 = [
 
 console.log(calculateCartTotal(products))
 console.log(calculateCartTotal(products2))
+
+console.log("--------------------")
+
+
+/* Problem 5 statement:
+Scenario:
+A school stores the marks of each student in an array. Teachers want a quick summary containing the student's name, average mark, and whether the student passed or failed. A student is considered passed if their average mark is at least 40.
+
+Task:
+Create a function named getStudentResult. The function should receive a student object, calculate the average of all marks, determine whether the student passed, and return a new object containing name, average, and result.
+ */
+
+interface Student{
+    name: string
+    marks: number[]
+}
+interface Result {
+    name: string
+    average: number
+    result: string
+}
+
+function getStudentResult(student: Student):Result {
+    const marks: number[] = student.marks
+    const totalMarks: number = marks.reduce((sum, mark)=> sum + mark, 0)
+    const averageMark:number = totalMarks / marks.length
+    const result: string = averageMark >= 40 ? "Passed" : "Failed"
+
+    return {
+        name: student.name,
+        average: averageMark,
+        result: result
+    }
+}
+
+console.log(getStudentResult({
+    name: "Rafi",
+    marks: [80, 75, 90, 85]
+}))
+
+console.log(getStudentResult({
+    name: "Nabil",
+    marks: [30, 35, 40, 25]
+}))
